@@ -171,7 +171,7 @@ export async function mountHeroBottle(host, { reducedMotion = false } = {}) {
   }
 
   function render(now) {
-    if (lowPower && now - lastFrame < 1000 / SETTINGS.mobileFrameRate) return;
+    if (lowPower && lastFrame > 0 && now - lastFrame < 1000 / SETTINGS.mobileFrameRate) return;
     lastFrame = now;
     if (!productRoot.children.length) return;
 
@@ -272,7 +272,11 @@ export async function mountHeroBottle(host, { reducedMotion = false } = {}) {
     status.textContent = reducedMotion
       ? "Frasco 3D carregado em modo estático conforme sua preferência de movimento reduzido."
       : "Frasco 3D interativo carregado. Movimente o cursor para explorar.";
+    const heroBounds = host.getBoundingClientRect();
+    visible = heroBounds.bottom > 0 && heroBounds.top < window.innerHeight
+      && heroBounds.right > 0 && heroBounds.left < window.innerWidth;
     syncRendering();
+    if (visible && !document.hidden && !reducedMotion) render(performance.now());
   } catch (error) {
     console.warn("Não foi possível carregar o GLB; mantendo a prévia estática.", error);
     status.textContent = "A prévia estática do catálogo está sendo exibida. O frasco interativo não carregou.";
