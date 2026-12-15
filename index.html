@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e5">
+  <meta name="description" content="Conheça o catálogo Aroma Raffinato: perfumaria, aromas para casa, velas e peças artesanais feitas com carinho.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Catálogo Aroma Raffinato">
+  <meta property="og:description" content="Aromas, velas e peças artesanais para deixar cada cantinho especial.">
+  <meta property="og:image" content="imagens/logo-aroma-raffinato.png">
+  <title>Catálogo Aroma Raffinato | Aromas, velas e artesanato</title>
+  <link rel="icon" type="image/png" href="imagens/logo-aroma-raffinato.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f7f1e5;
+      --cream-light: #faf6ee;
+      --moss: #5b6b4c;
+      --moss-dark: #4a5a3e;
+      --gold: #c6a15b;
+      --gold-dark: #a98747;
+      --ink: #4a4238;
+      --muted: #82796d;
+      --glass: rgba(255, 255, 255, .66);
+      --glass-edge: rgba(255, 255, 255, .82);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Jost", "Segoe UI", sans-serif;
+      --page-width: 1240px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 15%, rgba(198, 161, 91, .12), transparent 28rem),
+        radial-gradient(ellipse at 95% 36%, rgba(91, 107, 76, .12), transparent 32rem),
+        linear-gradient(180deg, var(--cream-light), var(--cream) 56%, #fbf8f1);
+      font: 400 16px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .glow { position: absolute; width: min(54vw, 640px); aspect-ratio: 1; border-radius: 50%; filter: blur(42px); opacity: .38; }
+    .glow-one { top: 18%; left: -25%; background: radial-gradient(circle, rgba(211, 190, 145, .55), transparent 68%); }
+    .glow-two { top: 58%; right: -28%; background: radial-gradient(circle, rgba(133, 151, 111, .35), transparent 67%); }
+    .glow-three { top: 120%; left: 42%; width: 34vw; background: radial-gradient(circle, rgba(225, 205, 163, .45), transparent 70%); }
+    .skip-link { position: fixed; top: 8px; left: 8px; z-index: 20; padding: 10px 16px; transform: translateY(-150%); border-radius: 999px; background: white; color: var(--moss-dark); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header {
+      position: fixed; top: 12px; left: 50%; z-index: 10; width: min(calc(100% - 24px), var(--page-width));
+      min-height: 68px; transform: translateX(-50%); display: flex; align-items: center; gap: 20px;
+      padding: 10px 18px; border: 1px solid var(--glass-edge); border-radius: 22px;
+      background: rgba(255, 255, 255, .72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 38px rgba(77, 67, 50, .08);
+    }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { display: block; width: 46px; height: 46px; object-fit: contain; border-radius: 50%; }
+    .brand-name { color: var(--moss-dark); font: 600 17px/1 var(--serif); white-space: nowrap; }
+    .site-nav { min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none; }
+    .site-nav::-webkit-scrollbar { display: none; }
+    .site-nav ul { display: flex; justify-content: flex-end; align-items: center; gap: clamp(15px, 2.2vw, 29px); min-width: max-content; margin: 0; padding: 0 2px; list-style: none; }
+    .site-nav a { color: #62594d; font-size: 12px; font-weight: 600; letter-spacing: .075em; text-decoration: none; text-transform: uppercase; transition: color .2s ease; }
+    .site-nav a:hover { color: var(--gold-dark); }
+    main { width: min(calc(100% - 36px), var(--page-width)); margin-inline: auto; }
+    .hero { min-height: 660px; display: grid; align-content: center; justify-items: center; padding: 142px 10px 90px; text-align: center; }
+    .hero-logo { width: clamp(130px, 21vw, 218px); height: clamp(130px, 21vw, 218px); object-fit: contain; margin-bottom: 20px; filter: drop-shadow(0 10px 18px rgba(71, 64, 47, .08)); }
+    .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 12px; color: var(--gold-dark); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before, .eyebrow::after { width: 29px; height: 1px; background: var(--gold); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 800px; margin-bottom: 10px; color: var(--moss-dark); font: 500 clamp(48px, 8vw, 82px)/.95 var(--serif); letter-spacing: -.025em; }
+    .hero-copy { max-width: 520px; margin: 10px 0 27px; color: #746b5f; font-size: clamp(15px, 2vw, 18px); }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; font: 600 14px/1 var(--sans); letter-spacing: .025em; text-decoration: none; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #fff; background: var(--moss); box-shadow: 0 10px 24px rgba(74, 90, 62, .2); }
+    .button-primary:hover { background: var(--moss-dark); box-shadow: 0 13px 28px rgba(74, 90, 62, .25); }
+    .hero-note { display: flex; align-items: center; gap: 8px; margin-top: 35px; color: #8d806d; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    .hero-note svg { width: 17px; height: 17px; color: var(--gold); }
+    .category-section { padding: 46px 0 53px; scroll-margin-top: 108px; }
+    .section-heading { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 26px; text-align: center; }
+    .section-heading h2 { margin: 0; color: var(--moss-dark); font: 500 clamp(34px, 5vw, 48px)/1 var(--serif); letter-spacing: .015em; }
+    .section-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; color: var(--gold-dark); border: 1px solid rgba(198,161,91,.42); border-radius: 50%; background: rgba(255,255,255,.4); }
+    .section-icon svg { width: 19px; height: 19px; }
+    .section-rule { width: min(270px, 58%); height: 1px; margin: 0 auto 31px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .product-card {
+      min-width: 0; display: flex; flex-direction: column; padding: 9px 9px 13px; overflow: hidden;
+      border: 1px solid var(--glass-edge); border-radius: 20px; background: var(--glass);
+      box-shadow: 0 12px 38px rgba(78, 68, 51, .075); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(78, 68, 51, .12); }
+    .product-image-wrap { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 14px; background: #efe7d7; }
+    .product-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .product-image.is-placeholder { object-fit: cover; }
+    .product-copy { display: flex; flex: 1; flex-direction: column; padding: 13px 3px 0; }
+    .product-model { margin-bottom: 4px; color: var(--gold-dark); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .product-name { margin: 0 0 3px; color: var(--moss-dark); font: 600 clamp(17px, 2vw, 21px)/1.08 var(--serif); }
+    .product-variation { min-height: 34px; margin: 0 0 8px; color: #70675b; font-size: 11px; line-height: 1.45; }
+    .product-description { display: -webkit-box; min-height: 35px; margin: 0 0 13px; overflow: hidden; color: #81786d; font-size: 11px; line-height: 1.5; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .product-bottom { display: grid; gap: 10px; margin-top: auto; }
+    .product-price { color: var(--gold-dark); font: 600 21px/1 var(--serif); white-space: nowrap; }
+    .buy-button { width: 100%; min-height: 40px; gap: 7px; padding-inline: 10px; color: white; background: var(--moss); font-size: 12px; }
+    .buy-button:hover { background: var(--moss-dark); }
+    .buy-button svg { width: 17px; height: 17px; flex: 0 0 auto; }
+    .instagram { position: relative; margin: 72px 0 44px; padding: clamp(32px, 7vw, 62px) 20px; overflow: hidden; border: 1px solid var(--glass-edge); border-radius: 30px; background: rgba(255,255,255,.58); text-align: center; box-shadow: 0 20px 55px rgba(78,68,51,.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .instagram::before, .instagram::after { position: absolute; width: 180px; aspect-ratio: 1; border: 1px solid rgba(198,161,91,.27); border-radius: 50%; content: ""; pointer-events: none; }
+    .instagram::before { top: -112px; left: -74px; box-shadow: 0 0 0 17px rgba(198,161,91,.045), 0 0 0 34px rgba(198,161,91,.03); }
+    .instagram::after { right: -92px; bottom: -137px; width: 240px; border-color: rgba(91,107,76,.2); box-shadow: 0 0 0 17px rgba(91,107,76,.035), 0 0 0 34px rgba(91,107,76,.025); }
+    .instagram-mark { display: grid; width: 48px; height: 48px; place-items: center; margin: 0 auto 14px; color: var(--gold-dark); border: 1px solid rgba(198,161,91,.5); border-radius: 50%; }
+    .instagram-mark svg { width: 22px; height: 22px; }
+    .instagram h2 { margin-bottom: 6px; color: var(--moss-dark); font: 500 clamp(34px, 5vw, 48px)/1 var(--serif); }
+    .instagram p { margin: 0 0 22px; color: #7a7165; }
+    .instagram .button { position: relative; z-index: 1; }
+    footer { padding: 18px 0 30px; color: #82796d; font-size: 12px; letter-spacing: .04em; text-align: center; }
+    footer p { margin: 0; }
+    @media (min-width: 540px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+      .product-card { padding: 11px 11px 15px; border-radius: 23px; }
+      .product-image-wrap { border-radius: 16px; }
+      .product-copy { padding: 15px 5px 0; }
+      .product-model { font-size: 10px; }
+      .product-variation, .product-description { font-size: 12px; }
+      .product-description { min-height: 36px; }
+      .product-bottom { grid-template-columns: auto 1fr; align-items: center; gap: 8px; }
+      .buy-button { min-height: 42px; }
+    }
+    @media (min-width: 900px) {
+      main { width: min(calc(100% - 64px), var(--page-width)); }
+      .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 21px; }
+      .category-section { padding-block: 57px 62px; }
+      .hero { min-height: 740px; }
+      .product-card { padding: 12px 12px 16px; }
+      .product-copy { padding-inline: 6px; }
+    }
+    @media (max-width: 620px) {
+      .site-header { top: 8px; width: calc(100% - 16px); min-height: 60px; gap: 12px; padding: 8px 11px; border-radius: 18px; }
+      .brand img { width: 40px; height: 40px; }
+      .brand-name { display: none; }
+      .site-nav ul { justify-content: flex-start; gap: 19px; }
+      .site-nav a { font-size: 10px; }
+      html { scroll-padding-top: 82px; }
+      .category-section { scroll-margin-top: 82px; }
+      .hero { min-height: 620px; padding-top: 122px; }
+      .section-heading { gap: 9px; }
+      .section-icon { width: 32px; height: 32px; }
+      .product-card { border-radius: 17px; }
+      .product-image-wrap { border-radius: 12px; }
+    }
+    @media (max-width: 360px) {
+      main { width: calc(100% - 24px); }
+      .product-grid { gap: 9px; }
+      .product-card { padding: 7px 7px 10px; }
+      .product-copy { padding: 11px 2px 0; }
+      .product-model { font-size: 8px; }
+      .product-name { font-size: 16px; }
+      .product-variation, .product-description { font-size: 10px; }
+      .product-price { font-size: 19px; }
+      .buy-button { min-height: 38px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-one"></div><div class="glow glow-two"></div><div class="glow glow-three"></div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="#topo" aria-label="Aroma Raffinato — início">
+      <img src="imagens/logo-aroma-raffinato.png" alt="Logo Aroma Raffinato" width="46" height="46">
+      <span class="brand-name">Aroma Raffinato</span>
+    </a>
+    <nav class="site-nav" aria-label="Categorias do catálogo">
+      <ul>
+        <li><a href="#casa-ambiente">Casa &amp; Ambiente</a></li>
+        <li><a href="#perfumaria">Perfumaria</a></li>
+        <li><a href="#pecas-artesanato">Peças Artesanato</a></li>
+        <li><a href="#velas">Velas</a></li>
+        <li><a href="#kits-natal">Kits Natal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="topo" aria-labelledby="titulo-principal">
+      <img class="hero-logo" src="imagens/logo-aroma-raffinato.png" alt="Aroma Raffinato" width="218" height="218">
+      <p class="eyebrow">Feito à mão, com carinho</p>
+      <h1 id="titulo-principal">Catálogo Aroma Raffinato</h1>
+      <p class="hero-copy">Aromas, velas e peças artesanais para deixar cada cantinho especial.</p>
+      <a class="button button-primary" href="#casa-ambiente">Ver produtos
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="hero-note">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 4.5c-8 .2-13 3.8-13 9.4 0 2.6 1.8 4.3 4.2 4.3 5.2 0 8.6-6 8.8-13.7Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M4.5 20c2.5-5.4 6.1-8.8 11.2-11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+        <span>Pequenos detalhes, grandes encantos</span>
+      </div>
+    </section>
+
+    <div id="catalogo" aria-live="polite"></div>
+
+    <section class="instagram" aria-labelledby="instagram-title">
+      <span class="instagram-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.35"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.35"/><circle cx="17.6" cy="6.7" r=".9" fill="currentColor"/></svg>
+      </span>
+      <p class="eyebrow">Acompanhe as novidades</p>
+      <h2 id="instagram-title">Um pouco mais de perto</h2>
+      <p>Siga <strong>@aromaraffinato</strong> e veja inspirações, novidades e detalhes feitos à mão.</p>
+      <a class="button button-primary" href="https://www.instagram.com/aromaraffinato/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram Aroma Raffinato em nova aba">
+        Visitar Instagram
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7.5 7H17v9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+  </main>
+  <footer><p>© 2026 Feito por Camaleão do Marketing</p></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    const categories = [
+      { id: "casa-ambiente", title: "CASA & AMBIENTE", icon: "leaf" },
+      { id: "perfumaria", title: "PERFUMARIA", icon: "bottle" },
+      { id: "pecas-artesanato", title: "PEÇAS ARTESANATO", icon: "flower" },
+      { id: "velas", title: "VELAS", icon: "candle" },
+      { id: "kits-natal", title: "KITS NATAL", icon: "star" }
+    ];
+
+    const products = [
+      { name: "Água de Passar", model: "Heavy Fabric 220ml", variation: "Alecrim", price: 38, category: "casa-ambiente", image: "imagens/01-agua-de-passar-alecrim.jpg", description: "Deixa roupas e tecidos com um toque fresco de alecrim." },
+      { name: "Água de Passar", model: "Heavy Fabric 200ml", variation: "Capim-Limão", price: 38, category: "casa-ambiente", image: "imagens/02-agua-de-passar-capim-limao.jpg", description: "Um frescor cítrico e herbal para perfumar suas peças." },
+      { name: "Água Perfumada", model: "Home Mist 200ml", variation: "Chá Branco", price: 42, category: "casa-ambiente", image: "imagens/03-agua-perfumada-cha-branco.jpg", description: "Uma fragrância suave para renovar o clima da casa." },
+      { name: "Água Perfumada", model: "Home Mist 200ml", variation: "Citronela", price: 42, category: "casa-ambiente", image: "imagens/04-agua-perfumada-citronela.jpg", description: "Perfume o ambiente com uma nota cítrica e verde." },
+      { name: "Home Spray", model: "Pocket 150ml", variation: "Bamboo MM", price: 51.5, category: "casa-ambiente", image: "imagens/05-home-spray-bamboo-mm.jpg", description: "Perfume o ambiente com o frescor leve do bamboo." },
+      { name: "Home Spray", model: "Pocket 150ml", variation: "Truss #", price: 51.5, category: "casa-ambiente", image: "imagens/06-home-spray-truss.jpg", description: "Uma fragrância elegante para perfumar seus espaços." },
+      { name: "Home Spray", model: "Pocket 150ml", variation: "Truss FEC", price: 51.5, category: "casa-ambiente", image: "imagens/07-home-spray-truss-fec.jpg", description: "Um toque perfumado e acolhedor para o dia a dia." },
+      { name: "Home Spray", model: "Pocket 150ml", variation: "Limão Siciliano", price: 51.5, category: "casa-ambiente", image: "imagens/08-home-spray-limao-siciliano.jpg", description: "Notas cítricas para deixar o ambiente mais convidativo." },
+      { name: "Home Spray", model: "Pocket 150ml", variation: "Cereja com Avelã", price: 51.5, category: "casa-ambiente", image: "imagens/09-home-spray-cereja-com-avela.jpg", description: "Uma combinação adocicada para perfumar seu cantinho." },
+
+      { name: "Perfume Asad Amber 50ml", model: "Vidro Amber", variation: "Única", price: 83, category: "perfumaria", image: "imagens/10-perfume-asad-amber-50ml.jpg", description: "Um perfume marcante em frasco de vidro âmbar." },
+      { name: "Perfume Sabah Belle 50ml", model: "Vidro Lunar", variation: "Tampa Cristal – Válvula Spray", price: 80, category: "perfumaria", image: "imagens/11-perfume-sabah-belle-50ml.jpg", description: "Frasco elegante com acabamento cristal para presentear." },
+      { name: "Perfume Aventus Male 50ml", model: "Vidro Lunar", variation: "Tampa Cristal – Válvula Cristal", price: 80, category: "perfumaria", image: "imagens/12-perfume-aventus-male-50ml.jpg", description: "Uma apresentação sofisticada para levar sua fragrância." },
+
+      { name: "Bandeja", model: "Cimento", variation: "Pequena", price: 15, category: "pecas-artesanato", image: "imagens/13-bandeja-cimento-pequena.jpg", description: "Uma peça delicada para organizar pequenos objetos." },
+      { name: "Bandeja", model: "Cimento", variation: "Grande dourada/prata", price: 15, category: "pecas-artesanato", image: "imagens/14-bandeja-cimento-grande-dourada-prata.jpg", description: "Detalhe artesanal para compor a decoração da casa." },
+      { name: "Porta Vela Castiçal", model: "Cimento", variation: "Castiçal de coração com rechaud creme pistache", price: 48, category: "pecas-artesanato", image: "imagens/15-porta-vela-castical-coracao-creme-pistache.jpg", description: "Coração em cimento para uma composição charmosa à luz de vela." },
+
+      { name: "Vela Aromática Lata Decorativa", model: "Lata decorativa natal", variation: "Personalizada Panetone", price: 48, category: "velas", image: "imagens/16-vela-aromatica-lata-panetone.jpg", description: "Uma vela especial em lata decorativa para presentear no Natal." },
+      { name: "Vela Aromática Lata Decorativa", model: "Lata decorativa natal", variation: "Personalizada Chocotone", price: 48, category: "velas", image: "imagens/17-vela-aromatica-lata-chocotone.jpg", description: "Edição natalina em lata, charmosa para decorar ou presentear." },
+      { name: "Vela Arcobaleno", model: "Clássica", variation: "Branca / Grande", price: 55, category: "velas", image: "imagens/18-vela-arcobaleno-branca-grande.jpg", description: "Forma escultural e elegante para decorar sua casa." },
+      { name: "Vela Arcobaleno", model: "Clássica", variation: "Branca / Média", price: 25, category: "velas", image: "imagens/19-vela-arcobaleno-branca-media.jpg", description: "Uma vela decorativa delicada para compor pequenos espaços." },
+      { name: "Vela Decorativa Rosa", model: "Clássico", variation: "Rosa branca ou vermelha", price: 25, category: "velas", image: "imagens/20-vela-decorativa-rosa.jpg", description: "Formato de rosa para acrescentar um toque delicado à decoração." },
+      { name: "Vela Decorativa Floco de Neve", model: "Clássico", variation: "Floco de Neve", price: 12, category: "velas", image: "imagens/21-vela-decorativa-floco-de-neve.jpg", description: "Um detalhe em forma de floco para a decoração natalina." },
+      { name: "Vela Decorativa Árvore Natal", model: "Clássico", variation: "Árvore Natal PP branca", price: 12, category: "velas", image: "imagens/22-vela-decorativa-arvore-natal-pp-branca.jpg", description: "Mini árvore branca para compor um cenário de Natal." },
+      { name: "Vela Decorativa Spirale", model: "Clássico", variation: "Spirale Natal Branca ou Vinho G", price: 50, category: "velas", image: "imagens/23-vela-decorativa-spirale-natal-branca-ou-vinho-g.jpg", description: "Uma forma espiral decorativa em cores natalinas." },
+
+      { name: "KIT Vela Decorativa Natal", model: "Clássico", variation: "Kit Natal Cx Kraft Rena + Árvore verde + Árvore vermelha", price: 35, category: "kits-natal", image: "imagens/24-kit-vela-natal-rena-arvore-verde-arvore-vermelha.jpg", description: "Conjunto de figuras natalinas em caixa kraft para presentear." },
+      { name: "KIT Vela Decorativa Natal", model: "Clássico", variation: "Kit Natal Cx Kraft Trio de árvores", price: 35, category: "kits-natal", image: "imagens/25-kit-vela-natal-trio-de-arvores.jpg", description: "Trio de árvores decorativas, pronto para encantar no Natal." },
+      { name: "KIT Vela Decorativa Natal", model: "Clássico", variation: "Kit Natal Cx Kraft Boneco + árvore vermelha + papai noel", price: 35, category: "kits-natal", image: "imagens/26-kit-vela-natal-boneco-arvore-vermelha-papai-noel.jpg", description: "Figuras natalinas em uma caixa kraft para um presente especial." },
+      { name: "KIT Vela Decorativa Natal", model: "Clássico", variation: "Kit Natal Cx Kraft Trio de árvores modelos sortidos", price: 35, category: "kits-natal", image: "imagens/27-kit-vela-natal-trio-de-arvores-modelos-sortidos.jpg", description: "Trio de árvores em modelos sortidos para decorar a temporada." },
+      { name: "KIT Vela Decorativa Natal", model: "Clássico", variation: "Kit Natal Cx Kraft Rena + Floco de neve", price: 35, category: "kits-natal", image: "imagens/28-kit-vela-natal-rena-floco-de-neve.jpg", description: "Rena e floco de neve reunidos em um mimo natalino." },
+      { name: "KIT Vela Decorativa Natal", model: "Clássico", variation: "Kit Natal Cx Kraft Rena Grande e pequena", price: 40, category: "kits-natal", image: "imagens/29-kit-vela-natal-rena-grande-e-pequena.jpg", description: "Duas renas decorativas em tamanhos diferentes para presentear." },
+      { name: "KIT Vela Decorativa Natal", model: "Clássico", variation: "Kit Natal Cx Kraft Arcobaleno Rosa G + Mini arcobaleno", price: 60, category: "kits-natal", image: "imagens/30-kit-vela-natal-arcobaleno-rosa-g-mini-arcobaleno.jpg", description: "Duas velas Arcobaleno em uma composição delicada para o Natal." },
+      { name: "KIT Vela Decorativa Vela Palavras", model: "Clássico", variation: "Kit Natal Cx Kraft Vela Palavra c/ 02 unidades", price: 55, category: "kits-natal", image: "imagens/31-kit-vela-palavras-caixa-kraft-2-unidades.jpg", description: "Duas velas decorativas em caixa kraft, pensadas para presentear." },
+      { name: "KIT Vela Decorativa Vela Palavras", model: "Clássico", variation: "Kit Natal Cx Madeira Vela Palavra c/ 03 unidades", price: 110, category: "kits-natal", image: "imagens/32-kit-vela-palavras-caixa-madeira-3-unidades.jpg", description: "Trio de velas em caixa de madeira para um presente especial." },
+      { name: "Vela Decorativa Presépio", model: "Clássico", variation: "Presépio Natal embalagem redonda decorada", price: 40, category: "kits-natal", image: "imagens/33-vela-decorativa-presepio.jpg", description: "Uma vela de presépio em embalagem decorada para o Natal." },
+      { name: "Box Natal Encantado – Alecrim ou Capim Limão", model: "Personalizado", variation: "Box Natal na caixa vermelha: Água de passar, vela mandala + mini vela árvore de Natal", price: 130, category: "kits-natal", image: "imagens/34-box-natal-encantado-alecrim-ou-capim-limao.jpg", description: "Uma caixa natalina com aromas e velas para surpreender." }
+    ];
+
+    const categoryIcons = {
+      leaf: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 4.5c-8 .2-13 3.8-13 9.4 0 2.6 1.8 4.3 4.2 4.3 5.2 0 8.6-6 8.8-13.7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4.5 20c2.5-5.4 6.1-8.8 11.2-11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      bottle: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4h6m-5 0v3l-3.3 3.2v8.3A1.5 1.5 0 0 0 9.2 20h5.6a1.5 1.5 0 0 0 1.5-1.5v-8.3L13 7V4m-6.2 8h10.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2h4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
+      flower: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 11.2c-2-2.5-.6-6.4 1.7-6.4 2.4 0 2.7 4.1.2 6.4 3.4-1.5 6.5.2 5.4 2.4-1.1 2.2-4.7 1.3-6.4-.4 1.8 3.1.6 6.4-1.8 6.4-2.3 0-2.7-4.1-.2-6.4-3.3 1.6-6.5-.1-5.4-2.3 1.1-2.2 4.7-1.3 6.5.3-1.5-2.9-.4-6.3 1.8-6.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.2" r="1.5" stroke="currentColor" stroke-width="1.2"/></svg>',
+      candle: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12h6v8H9zM12 12V9m0 0c-2-1.6-.7-3.6.1-4.5.4 1.5 2.2 2.2 1.7 3.7-.2.5-.7.8-1.8.8ZM7 20h10" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      star: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.4 5.8 6.2.5-4.7 4 1.4 6-5.3-3.2-5.3 3.2 1.4-6-4.7-4 6.2-.5L12 3Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="m19 3 .5 1.5L21 5l-1.5.5L19 7l-.5-1.5L17 5l1.5-.5L19 3Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>'
+    };
+
+    const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const catalog = document.getElementById("catalogo");
+    const waNumber = "5511966860568";
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    }
+
+    function placeholderImage() {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#F7F1E5"/><circle cx="200" cy="177" r="91" fill="none" stroke="#C6A15B" stroke-opacity=".48" stroke-width="1.5"/><circle cx="200" cy="177" r="80" fill="none" stroke="#5B6B4C" stroke-opacity=".16" stroke-width="1"/><text x="200" y="211" text-anchor="middle" fill="#5B6B4C" font-family="Georgia,serif" font-size="116" font-weight="400">?</text><text x="200" y="322" text-anchor="middle" fill="#7D725F" font-family="Georgia,serif" font-size="23" letter-spacing="1.2">Foto em breve</text></svg>';
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function whatsappUrl(product) {
+      const message = `Olá! Vi o catálogo da Aroma Raffinato e quero comprar: ${product.name} – ${product.variation} (${currency.format(product.price)}). Pode me passar mais informações?`;
+      return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function productCard(product) {
+      const name = escapeHtml(product.name);
+      const model = escapeHtml(product.model);
+      const variation = escapeHtml(product.variation);
+      const description = escapeHtml(product.description);
+      const image = escapeHtml(product.image);
+      const whatsapp = escapeHtml(whatsappUrl(product));
+      const price = currency.format(product.price);
+      return `<article class="product-card">
+        <div class="product-image-wrap">
+          <img class="product-image" src="${image}" alt="${name} — ${variation}" width="400" height="400" loading="lazy" decoding="async">
+        </div>
+        <div class="product-copy">
+          <p class="product-model">${model}</p>
+          <h3 class="product-name">${name}</h3>
+          <p class="product-variation">${variation}</p>
+          <p class="product-description">${description}</p>
+          <div class="product-bottom">
+            <span class="product-price">${price}</span>
+            <a class="button buy-button" href="${whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="Comprar ${name}, ${variation}, por ${price}, pelo WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.7a7.9 7.9 0 0 1-11.7 6.9L4 20l1.4-4.1A7.9 7.9 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.2c.3-.5.6-.5.9-.5l.6 1.4c.1.2 0 .4-.2.6l-.5.5c.6 1.2 1.4 2 2.6 2.6l.5-.6c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.3.2.6-.2.8-.8 1.2-1.4 1.2-2.4-.1-5.7-3.3-5.7-5.7 0-.3.4-.9 1.1-1.2Z" fill="currentColor"/></svg>
+              Comprar
+            </a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    catalog.innerHTML = categories.map((category) => {
+      const group = products.filter((product) => product.category === category.id);
+      return `<section class="category-section" id="${category.id}" aria-labelledby="heading-${category.id}">
+        <div class="section-heading"><span class="section-icon">${categoryIcons[category.icon]}</span><h2 id="heading-${category.id}">${category.title}</h2><span class="section-icon">${categoryIcons[category.icon]}</span></div>
+        <div class="section-rule" aria-hidden="true"></div>
+        <div class="product-grid">${group.map(productCard).join("")}</div>
+      </section>`;
+    }).join("");
+
+    const missingPhotos = [];
+    document.querySelectorAll(".product-image").forEach((img, index) => {
+      img.addEventListener("error", () => {
+        if (img.dataset.placeholderApplied) return;
+        img.dataset.placeholderApplied = "true";
+        img.src = placeholderImage();
+        img.classList.add("is-placeholder");
+        const product = products[index];
+        missingPhotos.push(product ? `${product.name} — ${product.variation} (${product.image})` : img.alt);
+        console.warn("Foto ausente; exibindo placeholder:", missingPhotos[missingPhotos.length - 1]);
+      }, { once: true });
+    });
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from(".hero-logo, .hero .eyebrow, .hero h1, .hero-copy, .hero .button, .hero-note", {
+        opacity: 0, y: 22, duration: .8, ease: "power2.out", stagger: .08, clearProps: "all"
+      });
+      document.querySelectorAll(".category-section").forEach((section) => {
+        gsap.from(section.querySelector(".section-heading, .section-rule"), {
+          opacity: 0, y: 22, duration: .8, ease: "power2.out", stagger: .08,
+          scrollTrigger: { trigger: section, start: "top 82%", once: true }
+        });
+        gsap.from(section.querySelectorAll(".product-card"), {
+          opacity: 0, y: 28, scale: .98, duration: .7, ease: "power2.out", stagger: .075,
+          scrollTrigger: { trigger: section.querySelector(".product-grid"), start: "top 86%", once: true }
+        });
+      });
+      gsap.to(".glow-one", { yPercent: 16, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
+      gsap.to(".glow-two", { yPercent: -12, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
+    }
+  </script>
+</body>
+</html>
