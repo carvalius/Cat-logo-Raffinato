@@ -535,6 +535,40 @@
       { name: "Box Natal Encantado – Alecrim ou Capim Limão", model: "Personalizado", variation: "Box Natal na caixa vermelha: Água de passar, vela mandala + mini vela árvore de Natal", price: 130, category: "kits-natal", image: "imagens/34-box-natal-encantado-alecrim-ou-capim-limao.jpg", description: "Uma caixa natalina com aromas e velas para surpreender." }
     ];
 
+    const storeProductUrls = {
+      "imagens/01-agua-de-passar-alecrim.jpg": "https://www.aromaraffinato.com.br/agua-de-passar/agua-de-passar-de-alecrim",
+      "imagens/02-agua-de-passar-capim-limao.jpg": "https://www.aromaraffinato.com.br/agua-de-passar/agua-de-passar-capim-limao",
+      "imagens/03-agua-perfumada-cha-branco.jpg": "https://www.aromaraffinato.com.br/agua-perfumada/agua-perfumada-cha-branco",
+      "imagens/04-agua-perfumada-citronela.jpg": "https://www.aromaraffinato.com.br/agua-perfumada/agua-perfumada-citronela",
+      "imagens/05-home-spray-bamboo-mm.jpg": "https://www.aromaraffinato.com.br/home-spray/home-spray-bamboo-mm",
+      "imagens/06-home-spray-truss.jpg": "https://www.aromaraffinato.com.br/home-spray/home-spray-truss",
+      "imagens/07-home-spray-truss-fec.jpg": "https://www.aromaraffinato.com.br/home-spray/home-spray-truss-fec",
+      "imagens/08-home-spray-limao-siciliano.jpg": "https://www.aromaraffinato.com.br/home-spray/home-spray-limao-siciliano",
+      "imagens/09-home-spray-cereja-com-avela.jpg": "https://www.aromaraffinato.com.br/home-spray/home-spray-cereja-com-avela",
+      "imagens/10-perfume-asad-amber-50ml.jpg": "https://www.aromaraffinato.com.br/perfumaria/perfume-asad-amber-50ml",
+      "imagens/11-perfume-sabah-belle-50ml.jpg": "https://www.aromaraffinato.com.br/perfumaria/perfume-sabah-belle-50ml",
+      "imagens/12-perfume-aventus-male-50ml.jpg": "https://www.aromaraffinato.com.br/perfumaria/perfume-aventus-male-50ml",
+      "imagens/13-bandeja-cimento-pequena.jpg": "https://www.aromaraffinato.com.br/acessorios-porta-velas",
+      "imagens/15-porta-vela-castical-coracao-creme-pistache.jpg": "https://www.aromaraffinato.com.br/acessorios-porta-velas/castical-raffinato-com-vela-rechaud",
+      "imagens/16-vela-aromatica-lata-panetone.jpg": "https://www.aromaraffinato.com.br/velas-aromaticas",
+      "imagens/17-vela-aromatica-lata-chocotone.jpg": "https://www.aromaraffinato.com.br/velas-aromaticas",
+      "imagens/18-vela-arcobaleno-branca-grande.jpg": "https://www.aromaraffinato.com.br/velas-decorativas/vela-arcobaleno-branca-unico",
+      "imagens/20-vela-decorativa-rosa.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/21-vela-decorativa-floco-de-neve.jpg": "https://www.aromaraffinato.com.br/velas-decorativas/vela-floco-de-neve-natal",
+      "imagens/23-vela-decorativa-spirale-natal-branca-ou-vinho-g.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/24-kit-vela-natal-rena-arvore-verde-arvore-vermelha.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/25-kit-vela-natal-trio-de-arvores.jpg": "https://www.aromaraffinato.com.br/velas-decorativas/kit-trio-de-velas-pinheiros-pequenos",
+      "imagens/26-kit-vela-natal-boneco-arvore-vermelha-papai-noel.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/27-kit-vela-natal-trio-de-arvores-modelos-sortidos.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/28-kit-vela-natal-rena-floco-de-neve.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/29-kit-vela-natal-rena-grande-e-pequena.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/30-kit-vela-natal-arcobaleno-rosa-g-mini-arcobaleno.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/31-kit-vela-palavras-caixa-kraft-2-unidades.jpg": "https://www.aromaraffinato.com.br/velas-decorativas/vela-decorativa-palavras",
+      "imagens/32-kit-vela-palavras-caixa-madeira-3-unidades.jpg": "https://www.aromaraffinato.com.br/velas-decorativas/vela-decorativa-palavras",
+      "imagens/33-vela-decorativa-presepio.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
+      "imagens/34-box-natal-encantado-alecrim-ou-capim-limao.jpg": "https://www.aromaraffinato.com.br"
+    };
+
     const categoryIcons = {
       leaf: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 4.5c-8 .2-13 3.8-13 9.4 0 2.6 1.8 4.3 4.2 4.3 5.2 0 8.6-6 8.8-13.7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4.5 20c2.5-5.4 6.1-8.8 11.2-11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
       bottle: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4h6m-5 0v3l-3.3 3.2v8.3A1.5 1.5 0 0 0 9.2 20h5.6a1.5 1.5 0 0 0 1.5-1.5v-8.3L13 7V4m-6.2 8h10.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2h4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
@@ -545,7 +579,6 @@
 
     const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
     const catalog = document.getElementById("catalogo");
-    const waNumber = "5511966860568";
     document.getElementById("category-pills").innerHTML = categories.map((category) =>
       `<a class="category-pill" href="#${category.id}">${categoryIcons[category.icon]}<span>${category.label}</span></a>`
     ).join("");
@@ -559,18 +592,13 @@
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
-    function whatsappUrl(product) {
-      const message = `Olá! Vi o catálogo da Aroma Raffinato e quero comprar: ${product.name} – ${product.variation} (${currency.format(product.price)}). Pode me passar mais informações?`;
-      return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
-    }
-
     function productCard(product) {
       const name = escapeHtml(product.name);
       const model = escapeHtml(product.model);
       const variation = escapeHtml(product.variation);
       const description = escapeHtml(product.description);
       const image = escapeHtml(product.image);
-      const whatsapp = escapeHtml(whatsappUrl(product));
+      const storeUrl = escapeHtml(storeProductUrls[product.image] || "https://www.aromaraffinato.com.br");
       const price = currency.format(product.price);
       return `<article class="product-card">
         <div class="product-image-wrap">
@@ -583,8 +611,8 @@
           <p class="product-description">${description}</p>
           <div class="product-bottom">
             <span class="product-price">${price}</span>
-            <a class="button buy-button" href="${whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="Comprar ${name}, ${variation}, por ${price}, pelo WhatsApp">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.7a7.9 7.9 0 0 1-11.7 6.9L4 20l1.4-4.1A7.9 7.9 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.2c.3-.5.6-.5.9-.5l.6 1.4c.1.2 0 .4-.2.6l-.5.5c.6 1.2 1.4 2 2.6 2.6l.5-.6c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.3.2.6-.2.8-.8 1.2-1.4 1.2-2.4-.1-5.7-3.3-5.7-5.7 0-.3.4-.9 1.1-1.2Z" fill="currentColor"/></svg>
+            <a class="button buy-button" href="${storeUrl}" target="_blank" rel="noopener noreferrer" aria-label="Ver ${name}, ${variation}, no site Aroma Raffinato">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 4.5h6v6m-.2-5.8-9.6 9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 13v5.2a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3V6.8a1.3 1.3 0 0 1 1.3-1.3H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
               Comprar
             </a>
           </div>
