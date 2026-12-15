@@ -9,7 +9,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Catálogo Aroma Raffinato">
   <meta property="og:description" content="Aromas, velas e peças artesanais para deixar cada cantinho especial.">
-  <meta property="og:image" content="https://aroma-raffinato-catalogo.onrender.com/imagens/logo-aroma-raffinato.png">
+  <meta property="og:image" content="https://carvalius.github.io/Cat-logo-Raffinato/imagens/logo-aroma-raffinato.png">
   <title>Catálogo Aroma Raffinato | Aromas, velas e artesanato</title>
   <link rel="icon" type="image/png" href="imagens/logo-aroma-raffinato.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -347,6 +347,7 @@
   </style>
   <style>
     .hero-visual { min-height: 0; }
+    .hero h1 { max-width: 560px; font-size: clamp(48px, 5.6vw, 76px); line-height: .95; letter-spacing: -.03em; }
     .hero-banner-frame {
       width: min(100%, 650px); aspect-ratio: 3 / 2; margin: 0; overflow: hidden;
       border: 1px solid rgba(198,161,91,.42); border-radius: 30px;
@@ -360,7 +361,9 @@
     @media (max-width: 760px) {
       .hero-visual { min-height: 0; margin-top: 26px; }
       .hero-banner-frame { width: 100%; border-radius: 22px; }
+      .hero h1 { font-size: clamp(38px, 9vw, 64px); line-height: .93; }
     }
+    @media (max-width: 380px) { .hero h1 { font-size: clamp(35px, 9.5vw, 41px); } }
   </style>
 </head>
 <body>
@@ -390,8 +393,7 @@
   <main id="conteudo">
     <section class="hero" id="topo" aria-labelledby="titulo-principal">
       <div class="hero-copy-block">
-        <p class="eyebrow">Catálogo Aroma Raffinato</p>
-        <h1 id="titulo-principal">A casa pede<br><em>um novo aroma.</em></h1>
+        <h1 id="titulo-principal">Catálogo<br><em>Aroma Raffinato</em></h1>
         <p class="hero-copy">Peças artesanais, velas e fragrâncias escolhidas para acompanhar seus momentos.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#colecoes">Descobrir coleções
