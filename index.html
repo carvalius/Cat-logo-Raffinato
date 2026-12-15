@@ -395,8 +395,8 @@
     .category-pills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 11px; padding: 5px 2px 3px; overflow: visible; }
     .category-pill {
       position: relative; min-width: 0; min-height: 70px; justify-content: flex-start; gap: 9px; padding: 11px 12px;
-      color: var(--category-color); border: 1px solid color-mix(in srgb, var(--category-color) 27%, transparent); border-radius: 17px;
-      background: color-mix(in srgb, var(--category-color) 8%, #fff); text-align: left; cursor: pointer;
+      color: var(--category-color); border: 1px solid color-mix(in srgb, var(--category-color) 32%, transparent); border-radius: 17px;
+      background: color-mix(in srgb, var(--category-color) 15%, #fff); text-align: left; cursor: pointer;
       transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease;
     }
     .category-pill svg { width: 19px; height: 19px; flex: 0 0 auto; color: currentColor; }
@@ -405,7 +405,6 @@
     .category-pill:hover, .category-pill.is-active { color: #fff; border-color: var(--category-color); background: var(--category-color); box-shadow: 0 10px 22px color-mix(in srgb, var(--category-color) 22%, transparent); transform: translateY(-2px); }
     .category-pill:hover svg, .category-pill.is-active svg { color: #fff; }
     .category-pill.is-active .category-pill-count { border-color: rgba(255,255,255,.55); }
-    #catalogo { display: none; }
     .instagram { margin-top: 65px; }
     @media (max-width: 1000px) {
       .category-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -522,8 +521,6 @@
       <nav id="category-pills" class="category-pills" aria-label="Filtrar produtos por categoria"></nav>
     </section>
 
-    <div id="catalogo" aria-live="polite"></div>
-
     <section class="instagram" aria-labelledby="instagram-title">
       <span class="instagram-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.35"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.35"/><circle cx="17.6" cy="6.7" r=".9" fill="currentColor"/></svg>
@@ -601,10 +598,6 @@
 
     const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
     const waNumber = "5511966860568";
-
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-    }
 
     function placeholderImage() {
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#F7F1E5"/><circle cx="200" cy="177" r="91" fill="none" stroke="#C6A15B" stroke-opacity=".48" stroke-width="1.5"/><circle cx="200" cy="177" r="80" fill="none" stroke="#5B6B4C" stroke-opacity=".16" stroke-width="1"/><text x="200" y="211" text-anchor="middle" fill="#5B6B4C" font-family="Georgia,serif" font-size="116" font-weight="400">?</text><text x="200" y="322" text-anchor="middle" fill="#7D725F" font-family="Georgia,serif" font-size="23" letter-spacing="1.2">Foto em breve</text></svg>';
@@ -686,7 +679,7 @@
 
     document.getElementById("feature-previous").addEventListener("click", () => updateFeatured(featuredIndex - 1));
     document.getElementById("feature-next").addEventListener("click", () => updateFeatured(featuredIndex + 1));
-    updateFeatured(0);
+    selectCategory("all");
 
     let touchStartX = 0;
     document.querySelector(".hero-visual").addEventListener("touchstart", (event) => {
