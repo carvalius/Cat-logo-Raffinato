@@ -172,6 +172,7 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
+
   <style>
     /* Direção editorial renovada para o catálogo */
     :root { --page-width: 1280px; }
@@ -345,7 +346,99 @@
       .product-price { font-size: 20px; }
     }
   </style>
-</head>
+  <style>
+    /* Vitrine única: uma peça por vez, com navegação por categorias */
+    .hero {
+      background:
+        radial-gradient(ellipse at 79% 43%, rgba(198,161,91,.23), transparent 26rem),
+        radial-gradient(ellipse at 13% 100%, rgba(129,144,113,.25), transparent 29rem),
+        linear-gradient(116deg, #4a5a3e 0%, #3d4a34 58%, #333f2e 100%);
+      border-color: rgba(255,255,255,.12);
+      box-shadow: 0 30px 90px rgba(56,66,47,.2);
+    }
+    .hero-copy-block { padding-bottom: 35px; }
+    .hero-copy-block .eyebrow { color: #e0c88e; }
+    .hero-copy-block .eyebrow::before, .hero-copy-block .eyebrow::after { background: #c6a15b; }
+    .hero-actions .button-primary { color: var(--moss-dark); background: #e0c88e; box-shadow: 0 12px 26px rgba(22,30,19,.2); }
+    .hero-actions .button-primary:hover { background: #f0dcac; }
+    .hero h1 { color: #faf6ee; }
+    .hero h1 em { color: #d4b66f; }
+    .hero-copy { color: rgba(250,246,238,.79); }
+    .hero-proof { color: rgba(250,246,238,.72); }
+    .proof-dot { background: #d4b66f; }
+    .hero-category-stamps { color: rgba(250,246,238,.63); }
+    .hero-category-stamps i { background: #d4b66f; }
+    .hero-sunburst { opacity: .94; background: repeating-conic-gradient(from -8deg at 54% 48%, rgba(214,184,112,.23) 0deg 6deg, transparent 6deg 18deg); }
+    .hero-orbit-outer { border-color: rgba(228,204,149,.54); }
+    .hero-orbit-inner { border-color: rgba(250,246,238,.3); }
+    .hero-photo-shell {
+      width: min(37vw, 475px); border: 1px solid rgba(255,255,255,.76); border-radius: 48% 52% 47% 53% / 53% 46% 54% 47%;
+      background: radial-gradient(circle at 48% 42%, #fffdf8, #f2ead8 74%);
+      box-shadow: 0 28px 80px rgba(22,30,19,.3), 0 0 0 12px rgba(250,246,238,.075);
+      transform: rotate(3deg);
+    }
+    .hero-photo-shell img { object-fit: contain; padding: 13px; transform: rotate(-3deg) scale(.94); }
+    .featured-card { right: -8px; bottom: 45px; width: min(380px, 86%); padding: 19px 22px 20px; border-color: rgba(255,255,255,.96); background: rgba(250,246,238,.96); }
+    .featured-copy h2 { font-size: clamp(27px, 3vw, 35px); }
+    .featured-copy > #featured-variation { margin: 5px 0 4px; color: #81776a; font-size: 11px; }
+    .featured-copy > #featured-description { margin: 0 0 15px; color: #746b5f; font-size: 12px; line-height: 1.45; }
+    .featured-buy-row strong { font-size: 27px; }
+    .feature-controls { right: auto; bottom: 0; left: 50%; gap: 13px; transform: translateX(-50%); }
+    .feature-controls button { width: 43px; height: 43px; color: var(--moss-dark); border-color: rgba(250,246,238,.72); background: #faf6ee; box-shadow: 0 8px 20px rgba(23,30,20,.19); }
+    .feature-controls button:hover { color: var(--moss-dark); background: #e0c88e; }
+    #feature-count { min-width: 62px; padding: 8px 10px; color: #faf6ee; border: 1px solid rgba(250,246,238,.25); border-radius: 999px; background: rgba(35,44,31,.42); font-variant-numeric: tabular-nums; }
+    #feature-count i { color: #e0c88e; }
+    .category-intro { width: min(calc(100% - 64px), 1280px); margin-top: 0; margin-bottom: 29px; }
+    .category-intro .eyebrow { color: var(--gold-dark); }
+    .category-intro h2 { color: var(--moss-dark); }
+    .category-intro-copy { max-width: 390px; }
+    .category-pills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 11px; padding: 5px 2px 3px; overflow: visible; }
+    .category-pill {
+      position: relative; min-width: 0; min-height: 70px; justify-content: flex-start; gap: 9px; padding: 11px 12px;
+      color: var(--category-color); border: 1px solid color-mix(in srgb, var(--category-color) 27%, transparent); border-radius: 17px;
+      background: color-mix(in srgb, var(--category-color) 8%, #fff); text-align: left; cursor: pointer;
+      transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+    }
+    .category-pill svg { width: 19px; height: 19px; flex: 0 0 auto; color: currentColor; }
+    .category-label { flex: 1; font-size: 11px; font-weight: 700; line-height: 1.15; }
+    .category-pill-count { display: grid; width: 23px; height: 23px; flex: 0 0 auto; place-items: center; color: currentColor; border: 1px solid currentColor; border-radius: 50%; font-size: 9px; font-weight: 700; opacity: .78; }
+    .category-pill:hover, .category-pill.is-active { color: #fff; border-color: var(--category-color); background: var(--category-color); box-shadow: 0 10px 22px color-mix(in srgb, var(--category-color) 22%, transparent); transform: translateY(-2px); }
+    .category-pill:hover svg, .category-pill.is-active svg { color: #fff; }
+    .category-pill.is-active .category-pill-count { border-color: rgba(255,255,255,.55); }
+    #catalogo { display: none; }
+    .instagram { margin-top: 65px; }
+    @media (max-width: 1000px) {
+      .category-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-photo-shell { width: min(42vw, 405px); }
+      .featured-card { right: -4px; bottom: 48px; }
+    }
+    @media (max-width: 760px) {
+      .hero { margin-bottom: 45px; }
+      .hero-copy-block { padding-bottom: 0; }
+      .hero-visual { min-height: 445px; margin-top: 19px; padding-bottom: 47px; }
+      .hero-photo-shell { width: min(70vw, 350px); }
+      .hero-photo-shell img { padding: 8px; }
+      .featured-card { right: 0; bottom: 59px; width: min(350px, 91%); padding: 15px 17px; }
+      .featured-copy h2 { font-size: 25px; }
+      .featured-copy > #featured-description { margin-bottom: 11px; font-size: 11px; }
+      .feature-controls { bottom: 0; }
+      .category-intro { width: calc(100% - 34px); }
+      .category-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .category-pill { min-height: 62px; padding: 9px 10px; }
+      .category-label { font-size: 10px; }
+    }
+    @media (max-width: 380px) {
+      .hero-visual { min-height: 410px; }
+      .featured-card { width: 96%; }
+      .category-pills { gap: 7px; }
+      .category-pill { gap: 6px; padding-inline: 8px; }
+      .category-pill svg { width: 16px; height: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .category-pill { transition: none; }
+    }
+  </style>
+  </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="ambient" aria-hidden="true">
@@ -358,11 +451,11 @@
     </a>
     <nav class="site-nav" aria-label="Categorias do catálogo">
       <ul>
-        <li><a href="#casa-ambiente">Casa &amp; Ambiente</a></li>
-        <li><a href="#perfumaria">Perfumaria</a></li>
-        <li><a href="#pecas-artesanato">Peças Artesanato</a></li>
-        <li><a href="#velas">Velas</a></li>
-        <li><a href="#kits-natal">Kits Natal</a></li>
+        <li><a href="#colecoes" data-category="casa-ambiente">Casa &amp; Ambiente</a></li>
+        <li><a href="#colecoes" data-category="perfumaria">Perfumaria</a></li>
+        <li><a href="#colecoes" data-category="pecas-artesanato">Peças Artesanato</a></li>
+        <li><a href="#colecoes" data-category="velas">Velas</a></li>
+        <li><a href="#colecoes" data-category="kits-natal">Kits Natal</a></li>
       </ul>
     </nav>
     <a class="header-cta" href="https://wa.me/5511966860568?text=Ol%C3%A1!%20Quero%20conhecer%20o%20cat%C3%A1logo%20Aroma%20Raffinato." target="_blank" rel="noopener noreferrer">
@@ -387,7 +480,7 @@
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="Produto em destaque">
+      <div class="hero-visual" role="region" aria-roledescription="carrossel" aria-label="Vitrine de produtos">
         <div class="hero-sunburst" aria-hidden="true"></div>
         <div class="hero-orbit hero-orbit-outer" aria-hidden="true"></div>
         <div class="hero-orbit hero-orbit-inner" aria-hidden="true"></div>
@@ -396,9 +489,10 @@
         </div>
         <div class="featured-card">
       <div class="featured-copy">
-            <p class="featured-kicker">Em destaque <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.4 5.8 6.2.5-4.7 4 1.4 6-5.3-3.2-5.3 3.2 1.4-6-4.7-4 6.2-.5L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></p>
+        <p class="featured-kicker"><span id="featured-label">Catálogo completo</span> <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.4 5.8 6.2.5-4.7 4 1.4 6-5.3-3.2-5.3 3.2 1.4-6-4.7-4 6.2-.5L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></p>
             <h2 id="featured-name">Água de Passar</h2>
             <p id="featured-variation">Heavy Fabric 220ml · Alecrim</p>
+            <p class="featured-description" id="featured-description">Deixa roupas e tecidos com um toque fresco de alecrim.</p>
           </div>
           <div class="featured-buy-row">
             <strong id="featured-price">R$ 38,00</strong>
@@ -411,7 +505,7 @@
           <button type="button" id="feature-previous" aria-label="Produto anterior">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <span id="feature-count" aria-live="polite">01 <i>/</i> 06</span>
+          <span id="feature-count" aria-live="polite">01 <i>/</i> 34</span>
           <button type="button" id="feature-next" aria-label="Próximo produto">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -422,10 +516,10 @@
     <section class="category-intro" id="colecoes" aria-labelledby="category-intro-title">
       <div>
         <p class="eyebrow">Encontre o que combina com você</p>
-        <h2 id="category-intro-title">Explore por coleção</h2>
+        <h2 id="category-intro-title">Escolha seu universo</h2>
       </div>
-      <p class="category-intro-copy">Escolha uma categoria e descubra pequenos detalhes para presentear ou guardar para você.</p>
-      <nav id="category-pills" class="category-pills" aria-label="Categorias de produtos"></nav>
+      <p class="category-intro-copy">Um toque em uma categoria transforma a vitrine. Use as setas para passear por cada peça.</p>
+      <nav id="category-pills" class="category-pills" aria-label="Filtrar produtos por categoria"></nav>
     </section>
 
     <div id="catalogo" aria-live="polite"></div>
@@ -506,11 +600,7 @@
     };
 
     const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-    const catalog = document.getElementById("catalogo");
     const waNumber = "5511966860568";
-    document.getElementById("category-pills").innerHTML = categories.map((category) =>
-      `<a class="category-pill" href="#${category.id}">${categoryIcons[category.icon]}<span>${category.label}</span></a>`
-    ).join("");
 
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -526,91 +616,92 @@
       return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
     }
 
-    function productCard(product) {
-      const name = escapeHtml(product.name);
-      const model = escapeHtml(product.model);
-      const variation = escapeHtml(product.variation);
-      const description = escapeHtml(product.description);
-      const image = escapeHtml(product.image);
-      const whatsapp = escapeHtml(whatsappUrl(product));
-      const price = currency.format(product.price);
-      return `<article class="product-card">
-        <div class="product-image-wrap">
-          <img class="product-image" src="${image}" alt="${name} — ${variation}" width="400" height="400" loading="lazy" decoding="async">
-        </div>
-        <div class="product-copy">
-          <p class="product-model">${model}</p>
-          <h3 class="product-name">${name}</h3>
-          <p class="product-variation">${variation}</p>
-          <p class="product-description">${description}</p>
-          <div class="product-bottom">
-            <span class="product-price">${price}</span>
-            <a class="button buy-button" href="${whatsapp}" target="_blank" rel="noopener noreferrer" aria-label="Comprar ${name}, ${variation}, por ${price}, pelo WhatsApp">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.7a7.9 7.9 0 0 1-11.7 6.9L4 20l1.4-4.1A7.9 7.9 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.2c.3-.5.6-.5.9-.5l.6 1.4c.1.2 0 .4-.2.6l-.5.5c.6 1.2 1.4 2 2.6 2.6l.5-.6c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.3.2.6-.2.8-.8 1.2-1.4 1.2-2.4-.1-5.7-3.3-5.7-5.7 0-.3.4-.9 1.1-1.2Z" fill="currentColor"/></svg>
-              Comprar
-            </a>
-          </div>
-        </div>
-      </article>`;
-    }
+    const categoryPills = document.getElementById("category-pills");
+    const featureCount = document.getElementById("feature-count");
+    const featuredImage = document.getElementById("featured-image");
+    let featuredProducts = products;
+    let featuredIndex = 0;
 
-    catalog.innerHTML = categories.map((category, categoryIndex) => {
-      const group = products.filter((product) => product.category === category.id);
-      return `<section class="category-section" id="${category.id}" aria-labelledby="heading-${category.id}">
-        <div class="section-heading"><div><p class="section-kicker">Coleção ${String(categoryIndex + 1).padStart(2, "0")}</p><h2 id="heading-${category.id}">${category.title}</h2></div><span class="category-count">${group.length} produtos</span></div>
-        <div class="section-rule" aria-hidden="true"></div>
-        <div class="product-grid">${group.map(productCard).join("")}</div>
-      </section>`;
+    const categoryColors = {
+      all: "#4a5a3e",
+      "casa-ambiente": "#5b6b4c",
+      perfumaria: "#a98747",
+      "pecas-artesanato": "#746653",
+      velas: "#819071",
+      "kits-natal": "#927657"
+    };
+
+    const categoryButtons = [
+      { id: "all", label: "Todas as peças", icon: "star" },
+      ...categories.map(({ id, label, icon }) => ({ id, label, icon }))
+    ];
+
+    categoryPills.innerHTML = categoryButtons.map((category) => {
+      const count = category.id === "all" ? products.length : products.filter((product) => product.category === category.id).length;
+      return `<button class="category-pill" type="button" data-category="${category.id}" aria-pressed="${category.id === "all"}" style="--category-color:${categoryColors[category.id]}">
+        ${categoryIcons[category.icon]}<span class="category-label">${category.label}</span><span class="category-pill-count">${count}</span>
+      </button>`;
     }).join("");
 
-    const featuredProducts = [0, 4, 9, 14, 20, 23].map((index) => products[index]);
-    let featuredIndex = 0;
     function updateFeatured(nextIndex) {
       featuredIndex = (nextIndex + featuredProducts.length) % featuredProducts.length;
       const product = featuredProducts[featuredIndex];
-      const image = document.getElementById("featured-image");
+      const category = categories.find((item) => item.id === product.category);
+      const image = featuredImage;
       image.onerror = () => { image.onerror = null; image.src = placeholderImage(); };
       image.src = product.image;
       image.alt = `${product.name} — ${product.variation}`;
+      if (image.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        image.animate([{ opacity: .25, transform: "rotate(-3deg) scale(.84)" }, { opacity: 1, transform: "rotate(-3deg) scale(.94)" }], { duration: 330, easing: "cubic-bezier(.2,.7,.2,1)" });
+      }
+      document.getElementById("featured-label").textContent = category ? category.label : "Catálogo completo";
       document.getElementById("featured-name").textContent = product.name;
       document.getElementById("featured-variation").textContent = `${product.model} · ${product.variation}`;
+      document.getElementById("featured-description").textContent = product.description;
       document.getElementById("featured-price").textContent = currency.format(product.price);
       document.getElementById("featured-buy").href = whatsappUrl(product);
       document.getElementById("featured-buy").setAttribute("aria-label", `Pedir ${product.name}, ${product.variation}, pelo WhatsApp`);
-      document.getElementById("feature-count").innerHTML = `${String(featuredIndex + 1).padStart(2, "0")} <i>/</i> ${String(featuredProducts.length).padStart(2, "0")}`;
+      featureCount.innerHTML = `${String(featuredIndex + 1).padStart(2, "0")} <i>/</i> ${String(featuredProducts.length).padStart(2, "0")}`;
     }
+
+    function selectCategory(categoryId) {
+      featuredProducts = categoryId === "all" ? products : products.filter((product) => product.category === categoryId);
+      featuredIndex = 0;
+      categoryPills.querySelectorAll(".category-pill").forEach((button) => {
+        const isActive = button.dataset.category === categoryId;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+      updateFeatured(0);
+    }
+
+    categoryPills.addEventListener("click", (event) => {
+      const button = event.target.closest(".category-pill");
+      if (button) selectCategory(button.dataset.category);
+    });
+
+    document.querySelectorAll(".site-nav [data-category]").forEach((link) => {
+      link.addEventListener("click", () => selectCategory(link.dataset.category));
+    });
+
     document.getElementById("feature-previous").addEventListener("click", () => updateFeatured(featuredIndex - 1));
     document.getElementById("feature-next").addEventListener("click", () => updateFeatured(featuredIndex + 1));
     updateFeatured(0);
 
-    const missingPhotos = [];
-    document.querySelectorAll(".product-image").forEach((img, index) => {
-      img.addEventListener("error", () => {
-        if (img.dataset.placeholderApplied) return;
-        img.dataset.placeholderApplied = "true";
-        img.src = placeholderImage();
-        img.classList.add("is-placeholder");
-        const product = products[index];
-        missingPhotos.push(product ? `${product.name} — ${product.variation} (${product.image})` : img.alt);
-        console.warn("Foto ausente; exibindo placeholder:", missingPhotos[missingPhotos.length - 1]);
-      }, { once: true });
-    });
+    let touchStartX = 0;
+    document.querySelector(".hero-visual").addEventListener("touchstart", (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    document.querySelector(".hero-visual").addEventListener("touchend", (event) => {
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 55) updateFeatured(featuredIndex + (deltaX < 0 ? 1 : -1));
+    }, { passive: true });
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduceMotion && window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
       gsap.from(".hero-copy-block > *, .hero-photo-shell, .featured-card, .feature-controls", {
         opacity: 0, y: 22, duration: .8, ease: "power2.out", stagger: .08, clearProps: "all"
-      });
-      document.querySelectorAll(".category-section").forEach((section) => {
-        gsap.from(section.querySelector(".section-heading, .section-rule"), {
-          opacity: 0, y: 22, duration: .8, ease: "power2.out", stagger: .08,
-          scrollTrigger: { trigger: section, start: "top 82%", once: true }
-        });
-        gsap.from(section.querySelectorAll(".product-card"), {
-          opacity: 0, y: 28, scale: .98, duration: .7, ease: "power2.out", stagger: .075,
-          scrollTrigger: { trigger: section.querySelector(".product-grid"), start: "top 86%", once: true }
-        });
       });
       gsap.to(".glow-one", { yPercent: 16, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
       gsap.to(".glow-two", { yPercent: -12, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
