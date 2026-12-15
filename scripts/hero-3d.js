@@ -1,8 +1,10 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 const SETTINGS = Object.freeze({
   modelUrl: new URL("../imagens/cha-branco-home-mist.glb", import.meta.url).href,
+  environmentUrl: new URL("../imagens/studio_small_09_1k.hdr", import.meta.url).href,
   modelHeight: 2.28,
   cameraDistance: 4.15,
   cameraFov: 36,
@@ -16,39 +18,20 @@ const SETTINGS = Object.freeze({
   mobileFrameRate: 30
 });
 
-function createStudioEnvironment() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 256;
-  const context = canvas.getContext("2d");
-  const base = context.createLinearGradient(0, 0, 0, canvas.height);
-  base.addColorStop(0, "#fffaf0");
-  base.addColorStop(0.48, "#e7ddc9");
-  base.addColorStop(1, "#a79a80");
-  context.fillStyle = base;
-  context.fillRect(0, 0, canvas.width, canvas.height);
-
-  const panels = [
-    [82, 72, 50, "rgba(255,255,255,.98)"],
-    [218, 38, 30, "rgba(255,249,233,.92)"],
-    [422, 105, 54, "rgba(255,255,255,.82)"],
-    [296, 215, 35, "rgba(255,255,255,.7)"]
-  ];
-  panels.forEach(([x, y, width, color]) => {
-    const glow = context.createRadialGradient(x, y, 1, x, y, width);
-    glow.addColorStop(0, color);
-    glow.addColorStop(1, "rgba(255,255,255,0)");
-    context.fillStyle = glow;
-    context.fillRect(x - width, y - width, width * 2, width * 2);
-  });
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.mapping = THREE.EquirectangularReflectionMapping;
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
+async function createStudioEnvironment(renderer) {
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  pmremGenerator.compileEquirectangularShader();
+  let hdrTexture;
+  try {
+    hdrTexture = await new RGBELoader().loadAsync(SETTINGS.environmentUrl);
+    return pmremGenerator.fromEquirectangular(hdrTexture);
+  } finally {
+    hdrTexture?.dispose();
+    pmremGenerator.dispose();
+  }
 }
 
-function disposeScene(root, environment, renderer) {
+function disposeScene(root, environmentTarget, renderer) {
   const textures = new Set();
   root.traverse((object) => {
     object.geometry?.dispose();
@@ -64,7 +47,7 @@ function disposeScene(root, environment, renderer) {
     if (typeof ImageBitmap !== "undefined" && texture.image instanceof ImageBitmap) texture.image.close();
     texture.dispose();
   });
-  environment.dispose();
+  environmentTarget?.dispose();
   renderer.setAnimationLoop(null);
   renderer.dispose();
 }
@@ -73,7 +56,8 @@ export async function mountHeroBottle(host) {
   const canvas = host.querySelector(".hero3d-canvas");
   const status = host.querySelector(".hero3d-status");
   const shadow = host.querySelector(".hero3d-shadow");
-  const maxDpr = window.matchMedia("(max-width: 760px)").matches
+  const lowPower = window.matchMedia("(max-width: 760px)").matches;
+  const maxDpr = lowPower
     ? SETTINGS.mobilePixelRatio
     : SETTINGS.desktopPixelRatio;
 
@@ -97,12 +81,10 @@ export async function mountHeroBottle(host) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   renderer.setClearColor(0x000000, 0);
-  renderer.transmissionResolutionScale = 0.68;
+  renderer.transmissionResolutionScale = lowPower ? 0.42 : 0.68;
 
   const scene = new THREE.Scene();
-  const environment = createStudioEnvironment();
-  scene.environment = environment;
-  scene.environmentIntensity = 0.8;
+  let environmentTarget = null;
 
   scene.add(new THREE.AmbientLight(0xfff8ec, 1.35));
   const keyLight = new THREE.DirectionalLight(0xfffbf1, 2.1);
@@ -155,7 +137,6 @@ export async function mountHeroBottle(host) {
   let lastFrame = 0;
   let readyAt = 0;
   let disposed = false;
-  const lowPower = window.matchMedia("(max-width: 760px)").matches;
   const visibilityObserver = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     renderer.setAnimationLoop(visible && !document.hidden && !disposed ? render : null);
@@ -183,10 +164,12 @@ export async function mountHeroBottle(host) {
     const scrollProgress = THREE.MathUtils.clamp(
       (window.innerHeight - heroRect.top) / (window.innerHeight + heroRect.height), 0, 1
     );
+    const scrollTravel = THREE.MathUtils.smoothstep(scrollProgress, 0.22, 0.92);
     const scrollTilt = (scrollProgress - 0.34) * SETTINGS.scrollTilt;
 
     productRoot.scale.setScalar(SETTINGS.modelHeight * (0.92 + 0.08 * eased));
-    productRoot.position.y = -0.14 * (1 - eased) + Math.sin(time * 0.88) * SETTINGS.idleLift;
+    productRoot.position.x = scrollTravel * 0.075;
+    productRoot.position.y = -0.14 * (1 - eased) + Math.sin(time * 0.88) * SETTINGS.idleLift - scrollTravel * 0.12;
     productRoot.rotation.x = pointer.y * SETTINGS.pointerTilt * 0.55 + Math.sin(time * 0.47) * 0.022;
     productRoot.rotation.y = Math.sin(progress * Math.PI) * 0.16 + Math.sin(time * 0.39) * SETTINGS.idleRotation + pointer.x * SETTINGS.pointerTilt + scrollTilt;
     productRoot.rotation.z = -pointer.x * SETTINGS.pointerTilt * 0.24 + Math.sin(time * 0.58) * 0.018;
@@ -201,7 +184,19 @@ export async function mountHeroBottle(host) {
   try {
     status.textContent = "Carregando o frasco interativo de Água Perfumada Chá Branco.";
     const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync(SETTINGS.modelUrl);
+    const [modelResult, environmentResult] = await Promise.allSettled([
+      loader.loadAsync(SETTINGS.modelUrl),
+      createStudioEnvironment(renderer)
+    ]);
+    if (environmentResult.status === "fulfilled") {
+      environmentTarget = environmentResult.value;
+      scene.environment = environmentTarget.texture;
+      scene.environmentIntensity = 0.82;
+    } else {
+      console.warn("O HDRI não carregou; usando a iluminação do estúdio como alternativa.", environmentResult.reason);
+    }
+    if (modelResult.status === "rejected") throw modelResult.reason;
+    const gltf = modelResult.value;
 
     const model = gltf.scene;
     const bounds = new THREE.Box3().setFromObject(model);
@@ -215,8 +210,17 @@ export async function mountHeroBottle(host) {
       object.castShadow = false;
       object.receiveShadow = false;
       const materials = Array.isArray(object.material) ? object.material : [object.material];
-      materials.filter(Boolean).forEach((material) => {
-        if ("envMapIntensity" in material) material.envMapIntensity = 1.05;
+      object.material = materials.filter(Boolean).map((material) => {
+        const polishedMaterial = new THREE.MeshPhysicalMaterial().copy(material);
+        polishedMaterial.metalness = Math.min(material.metalness ?? 0, 0.06);
+        polishedMaterial.roughness = Math.min(material.roughness ?? 0.48, 0.42);
+        polishedMaterial.clearcoat = 0.62;
+        polishedMaterial.clearcoatRoughness = 0.17;
+        polishedMaterial.ior = 1.46;
+        polishedMaterial.transmission = lowPower ? 0.035 : 0.09;
+        polishedMaterial.thickness = 0.12;
+        polishedMaterial.envMapIntensity = 1.05;
+        return polishedMaterial;
       });
     });
     productRoot.add(model);
@@ -232,7 +236,7 @@ export async function mountHeroBottle(host) {
     resizeObserver.disconnect();
     document.removeEventListener("visibilitychange", onVisibilityChange);
     renderer.setAnimationLoop(null);
-    environment.dispose();
+    environmentTarget?.dispose();
     renderer.dispose();
     return;
   }
@@ -246,7 +250,7 @@ export async function mountHeroBottle(host) {
     document.removeEventListener("visibilitychange", onVisibilityChange);
     host.removeEventListener("pointermove", onPointerMove);
     host.removeEventListener("pointerleave", resetPointer);
-    disposeScene(scene, environment, renderer);
+    disposeScene(scene, environmentTarget, renderer);
   };
   window.addEventListener("pagehide", cleanup, { once: true });
 }
