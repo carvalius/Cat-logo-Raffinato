@@ -52,7 +52,7 @@ function disposeScene(root, environmentTarget, renderer) {
   renderer.dispose();
 }
 
-export async function mountHeroBottle(host) {
+export async function mountHeroBottle(host, { reducedMotion = false } = {}) {
   const canvas = host.querySelector(".hero3d-canvas");
   const status = host.querySelector(".hero3d-status");
   const shadow = host.querySelector(".hero3d-shadow");
@@ -103,6 +103,8 @@ export async function mountHeroBottle(host) {
 
   const productRoot = new THREE.Group();
   scene.add(productRoot);
+  let visible = false;
+  let disposed = false;
 
   const resize = () => {
     const bounds = host.getBoundingClientRect();
@@ -112,6 +114,7 @@ export async function mountHeroBottle(host) {
     camera.aspect = width / height;
     camera.position.z = SETTINGS.cameraDistance + (width < 520 ? 0.48 : 0);
     camera.updateProjectionMatrix();
+    if (reducedMotion && visible && !document.hidden && !disposed) renderStatic();
   };
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);
@@ -128,25 +131,44 @@ export async function mountHeroBottle(host) {
     pointer.targetX = 0;
     pointer.targetY = 0;
   };
-  if (finePointer.matches) {
+  if (finePointer.matches && !reducedMotion) {
     host.addEventListener("pointermove", onPointerMove, { passive: true });
     host.addEventListener("pointerleave", resetPointer, { passive: true });
   }
 
-  let visible = false;
   let lastFrame = 0;
   let readyAt = 0;
-  let disposed = false;
   const visibilityObserver = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    renderer.setAnimationLoop(visible && !document.hidden && !disposed ? render : null);
+    syncRendering();
   }, { threshold: 0.02 });
   visibilityObserver.observe(host);
 
   const onVisibilityChange = () => {
-    renderer.setAnimationLoop(visible && !document.hidden && !disposed ? render : null);
+    syncRendering();
   };
   document.addEventListener("visibilitychange", onVisibilityChange);
+
+  function renderStatic() {
+    if (!productRoot.children.length) return;
+    productRoot.scale.setScalar(SETTINGS.modelHeight);
+    productRoot.position.set(0, 0, 0);
+    productRoot.rotation.set(0, 0, 0);
+    camera.position.set(0, 0, SETTINGS.cameraDistance + (host.clientWidth < 520 ? 0.48 : 0));
+    camera.lookAt(0, 0, 0);
+    shadow.style.transform = "translateX(-50%)";
+    renderer.render(scene, camera);
+  }
+
+  function syncRendering() {
+    const canDraw = visible && !document.hidden && !disposed;
+    if (!canDraw || reducedMotion) {
+      renderer.setAnimationLoop(null);
+      if (canDraw && reducedMotion) renderStatic();
+      return;
+    }
+    renderer.setAnimationLoop(render);
+  }
 
   function render(now) {
     if (lowPower && now - lastFrame < 1000 / SETTINGS.mobileFrameRate) return;
@@ -227,7 +249,10 @@ export async function mountHeroBottle(host) {
     readyAt = performance.now();
     canvas.removeAttribute("aria-hidden");
     host.classList.add("is-ready");
-    status.textContent = "Frasco 3D interativo carregado. Movimente o cursor para explorar.";
+    status.textContent = reducedMotion
+      ? "Frasco 3D carregado em modo estático conforme sua preferência de movimento reduzido."
+      : "Frasco 3D interativo carregado. Movimente o cursor para explorar.";
+    syncRendering();
   } catch (error) {
     console.warn("Não foi possível carregar o GLB; mantendo a prévia estática.", error);
     status.textContent = "A prévia estática do catálogo está sendo exibida. O frasco interativo não carregou.";

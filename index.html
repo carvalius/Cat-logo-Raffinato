@@ -392,6 +392,7 @@
     @media (max-width: 760px) {
       .hero-visual { min-height: 0; margin-top: 26px; }
       .hero3d-scene { width: 100%; height: min(104vw, 455px); min-height: 340px; border-radius: 20px; }
+      .hero3d-poster { object-fit: cover; object-position: center 48%; }
       .hero3d-halo, .hero3d-orbit { width: min(90%, 410px); }
       .hero3d-shadow { bottom: 8%; width: 42%; }
       .hero h1 { font-size: clamp(38px, 9vw, 64px); line-height: .93; }
@@ -640,14 +641,14 @@
     const heroScene = document.getElementById("hero-3d");
     const prefersLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (heroScene && !prefersLessMotion) {
+    if (heroScene) {
       let started = false;
       const boot = async () => {
         if (started) return;
         started = true;
         try {
           const { mountHeroBottle } = await import("./scripts/hero-3d.js");
-          mountHeroBottle(heroScene);
+          mountHeroBottle(heroScene, { reducedMotion: prefersLessMotion });
         } catch (error) {
           console.warn("A apresentação 3D não pôde ser iniciada; a imagem estática continua disponível.", error);
         }
@@ -659,8 +660,6 @@
         else window.setTimeout(boot, 180);
       }, { rootMargin: "120px 0px" });
       loadWhenVisible.observe(heroScene);
-    } else if (heroScene) {
-      document.getElementById("hero-3d-status").textContent = "A prévia estática do catálogo está sendo exibida conforme sua preferência de movimento reduzido.";
     }
   </script>
 </body>
