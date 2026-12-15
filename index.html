@@ -345,6 +345,23 @@
       .product-price { font-size: 20px; }
     }
   </style>
+  <style>
+    .hero-visual { min-height: 0; }
+    .hero-banner-frame {
+      width: min(100%, 650px); aspect-ratio: 3 / 2; margin: 0; overflow: hidden;
+      border: 1px solid rgba(198,161,91,.42); border-radius: 30px;
+      background: #e8dfcd; box-shadow: 0 26px 68px rgba(78,67,48,.2);
+    }
+    .hero-banner-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 1000px) {
+      .hero-visual { min-height: 0; }
+      .hero-banner-frame { width: min(100%, 560px); }
+    }
+    @media (max-width: 760px) {
+      .hero-visual { min-height: 0; margin-top: 26px; }
+      .hero-banner-frame { width: 100%; border-radius: 22px; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -387,35 +404,10 @@
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="Produto em destaque">
-        <div class="hero-sunburst" aria-hidden="true"></div>
-        <div class="hero-orbit hero-orbit-outer" aria-hidden="true"></div>
-        <div class="hero-orbit hero-orbit-inner" aria-hidden="true"></div>
-        <div class="hero-photo-shell">
-          <img id="featured-image" src="imagens/01-agua-de-passar-alecrim.jpg" alt="Água de Passar — Alecrim" width="480" height="480" fetchpriority="high">
-        </div>
-        <div class="featured-card">
-      <div class="featured-copy">
-            <p class="featured-kicker">Em destaque <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.4 5.8 6.2.5-4.7 4 1.4 6-5.3-3.2-5.3 3.2 1.4-6-4.7-4 6.2-.5L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></p>
-            <h2 id="featured-name">Água de Passar</h2>
-            <p id="featured-variation">Heavy Fabric 220ml · Alecrim</p>
-          </div>
-          <div class="featured-buy-row">
-            <strong id="featured-price">R$ 38,00</strong>
-            <a id="featured-buy" href="https://wa.me/5511966860568" target="_blank" rel="noopener noreferrer" aria-label="Pedir produto em destaque pelo WhatsApp">
-              Pedir <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.7a7.9 7.9 0 0 1-11.7 6.9L4 20l1.4-4.1A7.9 7.9 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.2c.3-.5.6-.5.9-.5l.6 1.4c.1.2 0 .4-.2.6l-.5.5c.6 1.2 1.4 2 2.6 2.6l.5-.6c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.3.2.6-.2.8-.8 1.2-1.4 1.2-2.4-.1-5.7-3.3-5.7-5.7 0-.3.4-.9 1.1-1.2Z" fill="currentColor"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="feature-controls" aria-label="Produtos em destaque">
-          <button type="button" id="feature-previous" aria-label="Produto anterior">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <span id="feature-count" aria-live="polite">01 <i>/</i> 06</span>
-          <button type="button" id="feature-next" aria-label="Próximo produto">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
+      <div class="hero-visual">
+        <figure class="hero-banner-frame">
+          <img class="hero-banner-image" src="imagens/banner%20superior.png" alt="Banner da Aroma Raffinato com velas, perfume e kits para presentear" width="1536" height="1024" fetchpriority="high" decoding="async">
+        </figure>
       </div>
     </section>
 
@@ -563,26 +555,6 @@
       </section>`;
     }).join("");
 
-    const featuredProducts = [0, 4, 9, 14, 20, 23].map((index) => products[index]);
-    let featuredIndex = 0;
-    function updateFeatured(nextIndex) {
-      featuredIndex = (nextIndex + featuredProducts.length) % featuredProducts.length;
-      const product = featuredProducts[featuredIndex];
-      const image = document.getElementById("featured-image");
-      image.onerror = () => { image.onerror = null; image.src = placeholderImage(); };
-      image.src = product.image;
-      image.alt = `${product.name} — ${product.variation}`;
-      document.getElementById("featured-name").textContent = product.name;
-      document.getElementById("featured-variation").textContent = `${product.model} · ${product.variation}`;
-      document.getElementById("featured-price").textContent = currency.format(product.price);
-      document.getElementById("featured-buy").href = whatsappUrl(product);
-      document.getElementById("featured-buy").setAttribute("aria-label", `Pedir ${product.name}, ${product.variation}, pelo WhatsApp`);
-      document.getElementById("feature-count").innerHTML = `${String(featuredIndex + 1).padStart(2, "0")} <i>/</i> ${String(featuredProducts.length).padStart(2, "0")}`;
-    }
-    document.getElementById("feature-previous").addEventListener("click", () => updateFeatured(featuredIndex - 1));
-    document.getElementById("feature-next").addEventListener("click", () => updateFeatured(featuredIndex + 1));
-    updateFeatured(0);
-
     const missingPhotos = [];
     document.querySelectorAll(".product-image").forEach((img, index) => {
       img.addEventListener("error", () => {
@@ -599,7 +571,7 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduceMotion && window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.from(".hero-copy-block > *, .hero-photo-shell, .featured-card, .feature-controls", {
+      gsap.from(".hero-copy-block > *, .hero-banner-frame", {
         opacity: 0, y: 22, duration: .8, ease: "power2.out", stagger: .08, clearProps: "all"
       });
       document.querySelectorAll(".category-section").forEach((section) => {
