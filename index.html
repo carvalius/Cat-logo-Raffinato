@@ -647,7 +647,7 @@
         if (started) return;
         started = true;
         try {
-          const { mountHeroBottle } = await import("./scripts/hero-3d.js?v=mobile-render-3");
+          const { mountHeroBottle } = await import("./scripts/hero-3d.js?v=mobile-material-4");
           mountHeroBottle(heroScene, { reducedMotion: prefersLessMotion });
         } catch (error) {
           console.warn("A apresentação 3D não pôde ser iniciada; a imagem estática continua disponível.", error);

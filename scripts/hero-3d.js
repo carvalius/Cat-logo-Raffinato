@@ -232,38 +232,13 @@ export async function mountHeroBottle(host, { reducedMotion = false } = {}) {
       object.castShadow = false;
       object.receiveShadow = false;
       const materials = Array.isArray(object.material) ? object.material : [object.material];
-      object.material = materials.filter(Boolean).map((material) => {
-        const polishedMaterial = new THREE.MeshPhysicalMaterial({
-          name: material.name,
-          color: material.color?.clone(),
-          map: material.map,
-          metalnessMap: material.metalnessMap,
-          roughnessMap: material.roughnessMap,
-          normalMap: material.normalMap,
-          normalScale: material.normalScale?.clone() ?? new THREE.Vector2(1, 1),
-          aoMap: material.aoMap,
-          aoMapIntensity: material.aoMapIntensity,
-          emissive: material.emissive?.clone(),
-          emissiveMap: material.emissiveMap,
-          emissiveIntensity: material.emissiveIntensity,
-          alphaMap: material.alphaMap,
-          alphaTest: material.alphaTest,
-          transparent: material.transparent,
-          opacity: material.opacity,
-          side: material.side,
-          vertexColors: material.vertexColors,
-          flatShading: material.flatShading
-        });
-        polishedMaterial.metalness = Math.min(material.metalness ?? 0, 0.06);
-        polishedMaterial.roughness = Math.min(material.roughness ?? 0.48, 0.42);
-        polishedMaterial.clearcoat = 0.62;
-        polishedMaterial.clearcoatRoughness = 0.17;
-        polishedMaterial.ior = 1.46;
-        polishedMaterial.transmission = lowPower ? 0.035 : 0.09;
-        polishedMaterial.thickness = 0.12;
-        polishedMaterial.envMapIntensity = 1.05;
-        return polishedMaterial;
+      const preservedMaterials = materials.filter(Boolean);
+      preservedMaterials.forEach((material) => {
+        if ("metalness" in material) material.metalness = Math.min(material.metalness ?? 0, 0.06);
+        if ("roughness" in material) material.roughness = Math.min(material.roughness ?? 0.48, 0.42);
+        if ("envMapIntensity" in material) material.envMapIntensity = 1.05;
       });
+      object.material = Array.isArray(object.material) ? preservedMaterials : preservedMaterials[0];
     });
     productRoot.add(model);
     readyAt = performance.now();
