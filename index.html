@@ -540,10 +540,7 @@
       "imagens/10-perfume-asad-amber-50ml.jpg": "https://www.aromaraffinato.com.br/perfumaria/perfume-asad-amber-50ml",
       "imagens/11-perfume-sabah-belle-50ml.jpg": "https://www.aromaraffinato.com.br/perfumaria/perfume-sabah-belle-50ml",
       "imagens/12-perfume-aventus-male-50ml.jpg": "https://www.aromaraffinato.com.br/perfumaria/perfume-aventus-male-50ml",
-      "imagens/13-bandeja-cimento-pequena.jpg": "https://www.aromaraffinato.com.br/acessorios-porta-velas",
       "imagens/15-porta-vela-castical-coracao-creme-pistache.jpg": "https://www.aromaraffinato.com.br/acessorios-porta-velas/castical-raffinato-com-vela-rechaud",
-      "imagens/16-vela-aromatica-lata-panetone.jpg": "https://www.aromaraffinato.com.br/velas-aromaticas",
-      "imagens/17-vela-aromatica-lata-chocotone.jpg": "https://www.aromaraffinato.com.br/velas-aromaticas",
       "imagens/18-vela-arcobaleno-branca-grande.jpg": "https://www.aromaraffinato.com.br/velas-decorativas/vela-arcobaleno-branca-unico",
       "imagens/20-vela-decorativa-rosa.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
       "imagens/21-vela-decorativa-floco-de-neve.jpg": "https://www.aromaraffinato.com.br/velas-decorativas/vela-floco-de-neve-natal",
@@ -559,6 +556,13 @@
       "imagens/32-kit-vela-palavras-caixa-madeira-3-unidades.jpg": "https://www.aromaraffinato.com.br/velas-decorativas/vela-decorativa-palavras",
       "imagens/33-vela-decorativa-presepio.jpg": "https://www.aromaraffinato.com.br/velas-decorativas",
       "imagens/34-box-natal-encantado-alecrim-ou-capim-limao.jpg": "https://www.aromaraffinato.com.br"
+    };
+
+    const whatsappNumber = "5511921700202";
+    const whatsappPurchaseMessages = {
+      "imagens/13-bandeja-cimento-pequena.jpg": "Olá! Vi a Bandeja pequena de cimento (R$ 15,00) no catálogo e gostaria de comprar. Pode me ajudar?",
+      "imagens/16-vela-aromatica-lata-panetone.jpg": "Olá! Vi a Vela Aromática Lata Decorativa personalizada de Panetone (R$ 48,00) no catálogo e gostaria de comprar. Pode me ajudar?",
+      "imagens/17-vela-aromatica-lata-chocotone.jpg": "Olá! Vi a Vela Aromática Lata Decorativa personalizada de Chocotone (R$ 48,00) no catálogo e gostaria de comprar. Pode me ajudar?"
     };
 
     const categoryIcons = {
@@ -579,6 +583,12 @@
       return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
     }
 
+    function purchaseUrl(product) {
+      const message = whatsappPurchaseMessages[product.image];
+      if (message) return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      return storeProductUrls[product.image] || "https://www.aromaraffinato.com.br";
+    }
+
     function placeholderImage() {
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#F7F1E5"/><circle cx="200" cy="177" r="91" fill="none" stroke="#C6A15B" stroke-opacity=".48" stroke-width="1.5"/><circle cx="200" cy="177" r="80" fill="none" stroke="#5B6B4C" stroke-opacity=".16" stroke-width="1"/><text x="200" y="211" text-anchor="middle" fill="#5B6B4C" font-family="Georgia,serif" font-size="116" font-weight="400">?</text><text x="200" y="322" text-anchor="middle" fill="#7D725F" font-family="Georgia,serif" font-size="23" letter-spacing="1.2">Foto em breve</text></svg>';
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
@@ -590,8 +600,15 @@
       const variation = escapeHtml(product.variation);
       const description = escapeHtml(product.description);
       const image = escapeHtml(product.image);
-      const storeUrl = escapeHtml(storeProductUrls[product.image] || "https://www.aromaraffinato.com.br");
+      const purchaseHref = escapeHtml(purchaseUrl(product));
       const price = currency.format(product.price);
+      const isWhatsAppPurchase = Boolean(whatsappPurchaseMessages[product.image]);
+      const purchaseIcon = isWhatsAppPurchase
+        ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.7a7.9 7.9 0 0 1-11.7 6.9L4 20l1.4-4.1A7.9 7.9 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.2c.3-.5.6-.5.9-.5l.6 1.4c.1.2 0 .4-.2.6l-.5.5c.6 1.2 1.4 2 2.6 2.6l.5-.6c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.3.2.6-.2.8-.8 1.2-1.4 1.2-2.4-.1-5.7-3.3-5.7-5.7 0-.3.4-.9 1.1-1.2Z" fill="currentColor"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 4.5h6v6m-.2-5.8-9.6 9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 13v5.2a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3V6.8a1.3 1.3 0 0 1 1.3-1.3H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+      const purchaseLabel = isWhatsAppPurchase
+        ? `Comprar ${name}, ${variation}, por ${price}, pelo WhatsApp`
+        : `Ver ${name}, ${variation}, no site Aroma Raffinato`;
       return `<article class="product-card">
         <div class="product-image-wrap">
           <img class="product-image" src="${image}" alt="${name} — ${variation}" width="400" height="400" loading="lazy" decoding="async">
@@ -603,8 +620,8 @@
           <p class="product-description">${description}</p>
           <div class="product-bottom">
             <span class="product-price">${price}</span>
-            <a class="button buy-button" href="${storeUrl}" target="_blank" rel="noopener noreferrer" aria-label="Ver ${name}, ${variation}, no site Aroma Raffinato">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 4.5h6v6m-.2-5.8-9.6 9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 13v5.2a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3V6.8a1.3 1.3 0 0 1 1.3-1.3H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <a class="button buy-button" href="${purchaseHref}" target="_blank" rel="noopener noreferrer" aria-label="${purchaseLabel}">
+              ${purchaseIcon}
               Comprar
             </a>
           </div>
