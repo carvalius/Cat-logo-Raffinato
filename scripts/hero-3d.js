@@ -233,7 +233,27 @@ export async function mountHeroBottle(host, { reducedMotion = false } = {}) {
       object.receiveShadow = false;
       const materials = Array.isArray(object.material) ? object.material : [object.material];
       object.material = materials.filter(Boolean).map((material) => {
-        const polishedMaterial = new THREE.MeshPhysicalMaterial().copy(material);
+        const polishedMaterial = new THREE.MeshPhysicalMaterial({
+          name: material.name,
+          color: material.color?.clone(),
+          map: material.map,
+          metalnessMap: material.metalnessMap,
+          roughnessMap: material.roughnessMap,
+          normalMap: material.normalMap,
+          normalScale: material.normalScale?.clone() ?? new THREE.Vector2(1, 1),
+          aoMap: material.aoMap,
+          aoMapIntensity: material.aoMapIntensity,
+          emissive: material.emissive?.clone(),
+          emissiveMap: material.emissiveMap,
+          emissiveIntensity: material.emissiveIntensity,
+          alphaMap: material.alphaMap,
+          alphaTest: material.alphaTest,
+          transparent: material.transparent,
+          opacity: material.opacity,
+          side: material.side,
+          vertexColors: material.vertexColors,
+          flatShading: material.flatShading
+        });
         polishedMaterial.metalness = Math.min(material.metalness ?? 0, 0.06);
         polishedMaterial.roughness = Math.min(material.roughness ?? 0.48, 0.42);
         polishedMaterial.clearcoat = 0.62;
